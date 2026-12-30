@@ -19,7 +19,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 body { background: var(--soute) url("images/topographie.svg?v=4") 50% 0 / 1800px 1500px; color: var(--os); font: 400 16px/1.6 "Archivo", system-ui, sans-serif; }
 ul { list-style: none; }
 img, svg { display: block; }
@@ -33,9 +33,7 @@ a:hover { text-decoration-color: var(--blanc); }
 .bouton:hover { background: var(--coque); color: var(--blanc); }
 
 /* En-tête */
-.barre { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; align-items: center; gap: 40px; padding: 24px max(40px, 50% - 624px); border-bottom: 1px solid transparent; font-size: 15px; font-weight: 550; transition: padding .2s, background-color .2s, border-color .2s; }
-.js .barre { position: fixed; }
-.js .barre.posee { padding-block: 12px; background: var(--soute); border-color: var(--filet); }
+.barre { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; align-items: center; gap: 40px; padding: 24px max(40px, 50% - 624px); font-size: 15px; font-weight: 550; }
 .barre nav a[aria-current] { color: var(--blanc); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
 .barre a:not(.bouton) { text-decoration: none; }
 .marque { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 750; font-stretch: 125%; }
@@ -136,4 +134,3 @@ footer a { white-space: nowrap; }
   ::view-transition-group(*) { animation-duration: .45s; animation-timing-function: cubic-bezier(.3, .7, .2, 1); }
   ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .25s; }
 }
-@media (prefers-reduced-motion: reduce) { .barre { transition: none; } }

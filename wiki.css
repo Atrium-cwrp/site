@@ -15,7 +15,7 @@
 .bandeau .chapeau { margin-top: 16px; font-size: 18px; }
 
 /* Menu */
-.cote { position: sticky; top: 96px; align-self: start; max-height: calc(100vh - 112px); overflow-y: auto; padding: 1px 8px 24px 1px; scrollbar-width: thin; scrollbar-color: var(--filet) transparent; }
+.cote { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; padding: 1px 8px 24px 1px; scrollbar-width: thin; scrollbar-color: var(--filet) transparent; }
 .ouvrir-recherche { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 24px; padding: 10px 10px 10px 14px; background: var(--platre); border: 0; border-radius: 4px; color: var(--encre); font: 400 14px/1.6 "Archivo", system-ui, sans-serif; cursor: pointer; }
 .ouvrir-recherche:hover { background: var(--blanc); color: var(--soute); }
 .ouvrir-recherche kbd { margin: 0; }
@@ -35,7 +35,7 @@
 .sommaire ul ul { margin-left: 12px; padding-left: 8px; border-left: 1px solid var(--filet); }
 
 /* Plan de la page */
-.plan { position: sticky; top: 96px; align-self: start; display: block; max-height: calc(100vh - 112px); overflow-y: auto; font-size: 13px; }
+.plan { position: sticky; top: 24px; align-self: start; display: block; max-height: calc(100vh - 48px); overflow-y: auto; font-size: 13px; }
 .plan p { color: var(--blanc); font-weight: 500; margin-bottom: 8px; }
 .plan a { display: block; padding: 4px 0; color: var(--brume); font-weight: 400; text-decoration: none; }
 .plan a:hover, .plan a[aria-current] { color: var(--blanc); }
@@ -44,7 +44,7 @@
 /* Article */
 .article { max-width: 45em; overflow-wrap: break-word; }
 .article > * + * { margin-top: 16px; }
-.article h2, .article h3, .article h4 { text-wrap: balance; color: var(--blanc); font-weight: 500; line-height: 1.3; margin-bottom: 0; scroll-margin-top: 96px; }
+.article h2, .article h3, .article h4 { text-wrap: balance; color: var(--blanc); font-weight: 500; line-height: 1.3; margin-bottom: 0; }
 .article h2 { font-size: 26px; margin-top: 56px; }
 .article h3 { font-size: 20px; margin-top: 40px; }
 .article h4 { font-size: 16px; margin-top: 32px; }
