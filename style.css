@@ -90,6 +90,10 @@ h3 { font-size: 21px; font-weight: 650; line-height: 1.25; }
 footer.colonne { display: flex; justify-content: space-between; gap: 24px 64px; margin-top: 112px; padding-block: 40px; font-size: 14px; color: var(--brume); }
 footer p:first-child { max-width: 46em; }
 footer a { white-space: nowrap; }
+.liens { display: flex; align-items: center; align-self: flex-start; gap: 24px; }
+.discord { padding: 8px; margin: -8px; }
+.discord svg { width: 32px; fill: var(--platre); transition: fill .15s; }
+.discord:hover svg { fill: #7d9ff0; }
 
 @media (min-width: 1001px) {
   /* Questions à gauche, réponse à droite : la dernière ligne absorbe la hauteur des longues réponses. */
