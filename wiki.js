@@ -57,7 +57,7 @@ async function ouvrir() {
     try {
       const reponse = await fetch(base);
       if (!reponse.ok) throw new Error(reponse.status);
-      pages = (await reponse.json()).map((p) => ({ ...p, t: simplifier(p.titre), x: simplifier(p.resume + " " + p.texte) }));
+      pages = (await reponse.json()).map((p) => ({ ...p, t: simplifier(p.titre), x: simplifier(p.chemin + " " + p.resume + " " + p.texte) }));
     } catch {
       vide.textContent = "La recherche n’a pas pu charger les pages. Vérifie ta connexion, puis rouvre-la.";
       return;
@@ -89,7 +89,10 @@ function chercher() {
     a.tabIndex = -1;
     const b = document.createElement("b");
     b.textContent = p.titre;
-    a.append(b, extrait(p, mots[0]));
+    a.append(b);
+    if (p.chemin) a.append(p.chemin);
+    const e = extrait(p, mots[0]);
+    if (e) a.append(p.chemin ? " : " + e : e);
     li.append(a);
     return li;
   }));

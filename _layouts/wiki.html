@@ -45,21 +45,24 @@
 </aside>
 
 <main id="contenu">
-<article class="article">
-{%- if page.cover %}<img class="couverture" src="{{ page.cover | relative_url }}" alt="">{% endif %}
-<h1>{{ page.title | escape }}</h1>
-{%- if page.description %}<p class="chapeau">{{ page.description | escape }}</p>{% endif %}
-{{ content }}
-</article>
-{%- capture plat %}{% for groupe in site.data.wiki %}{% include wiki-plat.html pages=groupe.pages %}{% endfor %}{% endcapture %}
+{%- capture plat %}{% for groupe in site.data.wiki %}{% include wiki-plat.html pages=groupe.pages chemin=groupe.titre %}{% endfor %}{% endcapture %}
 {%- assign liste = plat | strip_newlines | split: "¶" %}
 {%- assign avant = nil %}{% assign apres = nil %}{% assign trouve = false %}
 {%- for l in liste %}
 {%- assign m = l | split: "¦" %}
 {%- if trouve %}{% assign apres = m %}{% break %}{% endif %}
-{%- if m[0] == page.url %}{% assign trouve = true %}{% else %}{% assign avant = m %}{% endif %}
+{%- if m[0] == page.url %}{% assign trouve = true %}{% assign chemin = m[2] %}{% else %}{% assign avant = m %}{% endif %}
 {%- endfor %}
-{%- if trouve and avant or apres %}
+<article class="article">
+{%- if page.banniere %}<img class="banniere" src="{{ page.banniere | relative_url }}" width="1600" height="550" alt="">{% endif %}
+{%- if chemin and chemin != "" %}<p class="fil">{{ chemin }}</p>{% endif %}
+<h1>{{ page.title | escape }}</h1>
+{%- if page.description and page.description_visible != false %}<p class="chapeau">{{ page.description | escape }}</p>{% endif %}
+{{ content }}
+{%- assign brut = content | strip %}
+{%- if brut == "" %}{% for groupe in site.data.wiki %}{% include wiki-enfants.html pages=groupe.pages %}{% endfor %}{% endif %}
+</article>
+{%- if avant or apres %}
 <nav class="suite" aria-label="Page précédente et suivante">
 {%- if avant %}<a class="avant" rel="prev" href="{{ avant[0] | relative_url }}"><span>Précédent</span>{{ avant[1] }}</a>{% endif %}
 {%- if apres %}<a class="apres" rel="next" href="{{ apres[0] | relative_url }}"><span>Suivant</span>{{ apres[1] }}</a>{% endif %}

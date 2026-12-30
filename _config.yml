@@ -3,6 +3,7 @@ title: Atrium
 url: https://atrium-cwrp.github.io
 baseurl: /wiki
 lang: fr
+permalink: pretty
 exclude: [README.md]
 kramdown:
   input: GFM

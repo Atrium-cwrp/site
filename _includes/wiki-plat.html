@@ -1,4 +1,4 @@
 {%- for p in include.pages -%}
-{{ p.url }}¦{{ p.titre | escape }}¶
-{%- if p.pages %}{% include wiki-plat.html pages=p.pages %}{% endif -%}
+{{ p.url }}¦{{ p.titre | escape }}¦{{ include.chemin }}¶
+{%- if p.pages %}{% if include.chemin != "" %}{% assign suite = include.chemin | append: " › " | append: p.titre %}{% else %}{% assign suite = p.titre %}{% endif %}{% include wiki-plat.html pages=p.pages chemin=suite %}{% endif -%}
 {%- endfor -%}

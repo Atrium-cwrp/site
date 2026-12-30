@@ -1,0 +1,32 @@
+# Menu du wiki. Pour ajouter une page : crée son fichier .md dans wiki/, puis ajoute-la ici.
+- pages:
+    - { titre: "📚 ・ Wiki", url: /wiki/ }
+    - { titre: "📄 ・ Règlement HRP", url: /wiki/reglement-hrp/ }
+    - { titre: "⌛ ・ Chronologie 🆕", url: /wiki/chronologie/ }
+    - { titre: "📋 ・ Guide 🆕", url: /wiki/guide/ }
+- titre: "République Galactique"
+  pages:
+    - titre: "📜 ・ Histoire 🆕"
+      url: /wiki/republique-galactique/histoire/
+      pages:
+        - { titre: "👤 ・ Personnages importants 🆕", url: /wiki/republique-galactique/histoire/personnages-importants/ }
+    - titre: "🪖 ・ La Grande Armée de la République 🆕"
+      url: /wiki/republique-galactique/la-grande-armee-de-la-republique/
+      pages:
+        - titre: "📯 ・ Régiments 🆕"
+          url: /wiki/republique-galactique/la-grande-armee-de-la-republique/regiments/
+          pages:
+            - { titre: "🏛️ ・ Hiérarchie 🆕", url: /wiki/republique-galactique/la-grande-armee-de-la-republique/regiments/hierarchie/ }
+            - { titre: "👥 ・ Escouades 🆕", url: /wiki/republique-galactique/la-grande-armee-de-la-republique/regiments/escouades/ }
+    - titre: "🎍 ・ Ordre Jedi 🆕"
+      url: /wiki/republique-galactique/ordre-jedi/
+      pages:
+        - { titre: "💡 ・ Le conseil 🆕", url: /wiki/republique-galactique/ordre-jedi/le-conseil/ }
+    - { titre: "🌍 ・ Mondes 🆕", url: /wiki/republique-galactique/mondes/ }
+- titre: "Confédération des Systèmes Indépendants"
+  pages:
+    - titre: "📜 ・ Histoire 🆕"
+      url: /wiki/confederation-des-systemes-independants/histoire/
+      pages:
+        - { titre: "👤 ・ Personnages importants 🆕", url: /wiki/confederation-des-systemes-independants/histoire/personnages-importants/ }
+    - { titre: "🌍 ・ Mondes 🆕", url: /wiki/confederation-des-systemes-independants/mondes/ }

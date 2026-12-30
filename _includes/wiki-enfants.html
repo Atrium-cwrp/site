@@ -1,0 +1,9 @@
+{%- for p in include.pages -%}
+{%- if p.url == page.url and p.pages %}
+<div class="cartes-wiki">
+{%- for e in p.pages %}
+<a href="{{ e.url | relative_url }}">{{ e.titre | escape }}</a>
+{%- endfor %}
+</div>
+{%- elsif p.pages %}{% include wiki-enfants.html pages=p.pages %}{% endif -%}
+{%- endfor -%}

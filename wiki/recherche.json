@@ -3,14 +3,14 @@ layout: null
 ---
 [
 {%- assign premier = true -%}
-{%- capture plat %}{% for groupe in site.data.wiki %}{% include wiki-plat.html pages=groupe.pages %}{% endfor %}{% endcapture -%}
+{%- capture plat %}{% for groupe in site.data.wiki %}{% include wiki-plat.html pages=groupe.pages chemin=groupe.titre %}{% endfor %}{% endcapture -%}
 {%- assign liste = plat | strip_newlines | split: "¶" -%}
 {%- for l in liste -%}
 {%- assign m = l | split: "¦" -%}
 {%- assign p = site.pages | where: "url", m[0] | first -%}
 {%- if p -%}
 {%- unless premier %},{% endunless -%}{%- assign premier = false %}
-{"titre": {{ p.title | jsonify }}, "url": {{ p.url | relative_url | jsonify }}, "resume": {{ p.description | default: "" | jsonify }}, "texte": {{ p.content | markdownify | replace: "<", " <" | strip_html | normalize_whitespace | jsonify }}}
+{"titre": {{ p.title | jsonify }}, "url": {{ p.url | relative_url | jsonify }}, "chemin": {{ m[2] | default: "" | jsonify }}, "resume": {{ p.description | default: "" | jsonify }}, "texte": {{ p.content | markdownify | replace: "<", " <" | strip_html | normalize_whitespace | jsonify }}}
 {%- endif -%}
 {%- endfor %}
 ]
