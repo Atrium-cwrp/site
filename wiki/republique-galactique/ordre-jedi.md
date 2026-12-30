@@ -1,3 +1,3 @@
 ---
-title: "🎍 ・ Ordre Jedi 🆕"
+title: "Ordre Jedi"
 ---

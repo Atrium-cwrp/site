@@ -1,3 +1,3 @@
 ---
-title: "🏛️ ・ Hiérarchie 🆕"
+title: "Hiérarchie"
 ---

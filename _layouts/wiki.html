@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page.title | escape }} | Wiki Atrium</title>
-{%- if page.description %}
-<meta name="description" content="{{ page.description | escape }}">
-<meta property="og:description" content="{{ page.description | escape }}">
-{%- endif %}
+{%- assign resume = page.description | default: "Une page du wiki d’Atrium, serveur roleplay francophone inspiré de Star Wars : The Clone Wars." %}
+<meta name="description" content="{{ resume | escape }}">
+<meta property="og:description" content="{{ resume | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta name="theme-color" content="#040506">
 <meta property="og:type" content="article">
 <meta property="og:title" content="{{ page.title | escape }} | Wiki Atrium">
@@ -60,7 +61,11 @@
 {%- if page.description and page.description_visible != false %}<p class="chapeau">{{ page.description | escape }}</p>{% endif %}
 {{ content }}
 {%- assign brut = content | strip %}
-{%- if brut == "" %}{% for groupe in site.data.wiki %}{% include wiki-enfants.html pages=groupe.pages %}{% endfor %}{% endif %}
+{%- if brut == "" %}
+{%- capture enfants %}{% for groupe in site.data.wiki %}{% include wiki-enfants.html pages=groupe.pages %}{% endfor %}{% endcapture %}
+{%- assign liens = enfants | strip %}
+{%- if liens == "" %}<p class="note">Cette page est en cours d’écriture.</p>{% else %}{{ liens }}{% endif %}
+{%- endif %}
 </article>
 {%- if avant or apres %}
 <nav class="suite" aria-label="Page précédente et suivante">
@@ -72,6 +77,11 @@
 
 <nav class="plan" aria-label="Sur cette page" hidden><p>Sur cette page</p><ul></ul></nav>
 </div>
+
+<footer class="colonne">
+<p>Atrium est un projet de fan, non officiel. Il n’est ni affilié à Lucasfilm, Disney ou Facepunch, ni approuvé par eux. Star Wars et The Clone Wars appartiennent à Lucasfilm.</p>
+<p><a href="https://github.com/Atrium-cwrp/wiki">Code du site</a></p>
+</footer>
 
 <dialog class="recherche" aria-label="Rechercher dans le wiki">
 <div class="champ"><input type="text" placeholder="Rechercher dans le wiki" aria-label="Rechercher dans le wiki" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="trouvailles"></div>

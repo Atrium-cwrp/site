@@ -2,7 +2,9 @@
 {%- if p.url == page.url and p.pages %}
 <div class="cartes-wiki">
 {%- for e in p.pages %}
-<a href="{{ e.url | relative_url }}">{{ e.titre | escape }}</a>
+{%- assign fiche = site.pages | where: "url", e.url | first %}
+{%- assign texte = fiche.content | strip %}
+<a href="{{ e.url | relative_url }}">{% include wiki-icone.html nom=e.icone %}{{ e.titre | escape }}{% if texte == "" and e.pages == nil %}<span>À écrire</span>{% endif %}</a>
 {%- endfor %}
 </div>
 {%- elsif p.pages %}{% include wiki-enfants.html pages=p.pages %}{% endif -%}

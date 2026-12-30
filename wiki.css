@@ -15,7 +15,13 @@
 .sommaire p { margin: 24px 0 8px 12px; color: var(--blanc); font-size: 14px; font-weight: 500; }
 .sommaire nav { display: block; }
 .sommaire nav > p:first-child { margin-top: 0; }
-.sommaire a { display: block; padding: 6px 12px; border-radius: 8px; color: var(--cendre); font-size: 14px; font-weight: 400; line-height: 1.5; text-decoration: none; }
+.sommaire a { display: flex; gap: 8px; padding: 6px 12px; border-radius: 8px; color: #c9c9ca; font-size: 14px; font-weight: 400; line-height: 20px; transition: background-color .15s, color .15s; text-decoration: none; }
+.sommaire .a-ecrire { color: #828284; }
+.icone { flex: none; width: 16px; height: 16px; margin-top: 2px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.sommaire .icone { color: #828284; }
+.sommaire a[aria-current] .icone { color: var(--blanc); }
+.repere { flex: none; width: 12px; margin: 5px 0 0 auto; align-self: flex-start; fill: var(--corail); }
+.lecteur { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .sommaire a:hover { color: var(--blanc); background: var(--obsidienne); }
 .sommaire a[aria-current] { background: var(--braise); color: var(--blanc); font-weight: 500; }
 .sommaire ul ul { margin-left: 12px; padding-left: 8px; border-left: 1px solid var(--graphite); }
@@ -49,6 +55,10 @@
 .article .banniere { display: block; width: 100%; margin-bottom: 32px; border-radius: 0; }
 .article .fil { margin: 0 0 8px; font-size: 14px; color: var(--cendre); }
 .article figcaption { margin-top: 8px; font-size: 13px; color: var(--cendre); }
+.article hr:has(+ h2) { display: none; }
+.article h1 + hr + h2 { margin-top: 40px; }
+.article .note { padding: 16px 20px; border-radius: 12px; background: var(--obsidienne); }
+.article h1 + .note { margin-top: 24px; }
 .article hr { border: 0; border-top: 1px solid #2f3031; margin: 40px 0; }
 .article blockquote { padding-left: 16px; border-left: 1px solid var(--fer); color: var(--cendre); }
 .article code { font: 400 .875em/1.6 "Geist Mono", ui-monospace, monospace; background: var(--graphite); color: var(--blanc); padding: 2px 6px; border-radius: 6px; }
@@ -78,7 +88,9 @@
 /* Cartes de liens */
 .article h1 + .cartes-wiki { margin-top: 32px; }
 .article .cartes-wiki { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; padding: 1px; list-style: none; }
-.article .cartes-wiki > * { display: block; margin: 0; padding: 20px; border-radius: 16px; box-shadow: var(--touche); text-decoration: none; color: var(--blanc); font-weight: 500; }
+.article .cartes-wiki > * { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 0; padding: 20px; border-radius: 16px; box-shadow: var(--touche); text-decoration: none; color: var(--blanc); font-weight: 500; }
+.article .cartes-wiki .icone { margin-top: 5px; color: var(--cendre); }
+.article .cartes-wiki span { flex-basis: 100%; padding-left: 24px; color: var(--cendre); font-size: 13px; font-weight: 400; }
 .article .cartes-wiki > a:hover { background: var(--obsidienne); }
 
 /* Page précédente et suivante */
@@ -87,6 +99,8 @@
 .suite a:hover { background: var(--obsidienne); }
 .suite span { display: block; color: var(--cendre); font-size: 13px; font-weight: 400; }
 .suite .apres { grid-column: 2; text-align: right; }
+
+.wiki footer.colonne { max-width: 1328px; margin-top: 0; }
 
 /* Recherche */
 .recherche { width: min(640px, 100% - 32px); max-height: min(560px, 100vh - 96px); margin: 80px auto auto; border: 0; border-radius: 16px; background: var(--encre); color: var(--cendre); box-shadow: var(--touche); overflow: hidden; }

@@ -1,3 +1,3 @@
 ---
-title: "👤 ・ Personnages importants 🆕"
+title: "Personnages importants"
 ---

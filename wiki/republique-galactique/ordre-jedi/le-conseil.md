@@ -1,3 +1,3 @@
 ---
-title: "💡 ・ Le conseil 🆕"
+title: "Le conseil"
 ---

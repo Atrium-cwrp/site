@@ -1,3 +1,3 @@
 ---
-title: "🪖 ・ La Grande Armée de la République 🆕"
+title: "La Grande Armée de la République"
 ---

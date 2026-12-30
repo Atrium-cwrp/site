@@ -2,7 +2,10 @@
 {%- for p in include.pages %}
 {%- assign adresse = p.url | relative_url %}
 {%- assign ici = page.url | relative_url %}
-<li><a href="{{ adresse }}"{% if adresse == ici %} aria-current="page"{% endif %}>{{ p.titre | escape }}</a>
+{%- assign fiche = site.pages | where: "url", p.url | first %}
+{%- assign texte = fiche.content | strip %}
+<li><a href="{{ adresse }}"{% if adresse == ici %} aria-current="page"{% endif %}{% if texte == "" and p.pages == nil %} class="a-ecrire"{% endif %}>{% include wiki-icone.html nom=p.icone %}<span>{{ p.titre | escape }}{% if texte == "" and p.pages == nil %}<span class="lecteur"> (à écrire)</span>{% endif %}</span>
+{%- if adresse == ici %}<svg class="repere" viewBox="239 230 546 473" aria-hidden="true"><path d="M512 230.5L784.5 703H705L512 369.5L360 633H586L626 703H239.5Z"/></svg>{% endif %}</a>
 {%- if p.pages %}{% include wiki-menu.html pages=p.pages %}{% endif %}</li>
 {%- endfor %}
 </ul>

@@ -1,5 +1,7 @@
 ---
-title: "📄 ・ Règlement HRP"
+title: "Règlement HRP"
+description: "Les règles de la communauté d’Atrium en dehors du roleplay : respect, langage, salons, sanctions et confidentialité."
+description_visible: false
 banniere: /images/wiki/reglement-hrp.webp
 ---
 
@@ -58,7 +60,7 @@ Chaque membre est tenu de respecter ses pairs, quelles que soient leurs opinions
 
 * Ne partagez pas d’informations personnelles (adresses, numéros de téléphone, mots de passe, etc.) sur le serveur, que ce soit en public ou en privé.
 * Le doxxing (révélation publique d’informations privées sur un membre) est interdit et entraînera un ban définitif.
-* Ne usurpez pas l’identité d’un autre membre (faux comptes, imitation, etc.). Cela sera considéré comme une violation grave.
+* N’usurpez pas l’identité d’un autre membre (faux comptes, imitation, etc.). Cela sera considéré comme une violation grave.
 
 ---
 
@@ -66,7 +68,7 @@ Chaque membre est tenu de respecter ses pairs, quelles que soient leurs opinions
 
 Ce règlement peut être modifié ou complété à tout moment par l’équipe de modération. Les membres seront informés des changements via un message dans #annonces.
 
-* Ignorance du règlement ne sera pas une excuse : il est de votre responsabilité de le lire et de le respecter.
+* L’ignorance du règlement ne sera pas une excuse : il est de votre responsabilité de le lire et de le respecter.
 
 ---
 

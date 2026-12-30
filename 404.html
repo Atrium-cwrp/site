@@ -1,0 +1,38 @@
+---
+permalink: /404.html
+---
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page introuvable | Atrium</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#040506">
+<link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+</head>
+<body>
+<header class="barre">
+<a class="marque" href="{{ '/' | relative_url }}"><svg viewBox="239 230 546 473" aria-hidden="true"><path d="M512 230.5L784.5 703H705L512 369.5L360 633H586L626 703H239.5Z"/></svg>Atrium</a>
+<nav aria-label="Sections">
+<a href="{{ '/wiki/' | relative_url }}">Wiki</a>
+<a href="{{ '/' | relative_url }}#questions">Questions</a>
+<a href="{{ '/' | relative_url }}#avancement">Avancement</a>
+</nav>
+<a class="bouton" href="https://sbox.game">Découvrir s&amp;box</a>
+</header>
+
+<main class="ouverture">
+<picture>
+<source media="(max-width: 700px)" srcset="{{ '/images/ouverture-mobile.webp' | relative_url }}">
+<img src="{{ '/images/ouverture.webp' | relative_url }}" width="1920" height="1080" alt="">
+</picture>
+<div>
+<h1>Cette page n’existe pas</h1>
+<p>L’adresse est incorrecte, ou la page a été déplacée.</p>
+<a class="bouton" href="{{ '/wiki/' | relative_url }}">Ouvrir le wiki</a>
+</div>
+</main>
+</body>
+</html>

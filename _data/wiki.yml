@@ -1,32 +1,38 @@
 # Menu du wiki. Pour ajouter une page : crée son fichier .md dans wiki/, puis ajoute-la ici.
+# Les noms d'icônes possibles sont dans _includes/wiki-icone.html.
 - pages:
-    - { titre: "📚 ・ Wiki", url: /wiki/ }
-    - { titre: "📄 ・ Règlement HRP", url: /wiki/reglement-hrp/ }
-    - { titre: "⌛ ・ Chronologie 🆕", url: /wiki/chronologie/ }
-    - { titre: "📋 ・ Guide 🆕", url: /wiki/guide/ }
+    - { titre: "Wiki", icone: book-open, url: /wiki/ }
+    - { titre: "Règlement HRP", icone: scale, url: /wiki/reglement-hrp/ }
+    - { titre: "Chronologie", icone: hourglass, url: /wiki/chronologie/ }
+    - { titre: "Guide", icone: compass, url: /wiki/guide/ }
 - titre: "République Galactique"
   pages:
-    - titre: "📜 ・ Histoire 🆕"
+    - titre: "Histoire"
+      icone: scroll-text
       url: /wiki/republique-galactique/histoire/
       pages:
-        - { titre: "👤 ・ Personnages importants 🆕", url: /wiki/republique-galactique/histoire/personnages-importants/ }
-    - titre: "🪖 ・ La Grande Armée de la République 🆕"
+        - { titre: "Personnages importants", icone: user-round, url: /wiki/republique-galactique/histoire/personnages-importants/ }
+    - titre: "La Grande Armée de la République"
+      icone: shield
       url: /wiki/republique-galactique/la-grande-armee-de-la-republique/
       pages:
-        - titre: "📯 ・ Régiments 🆕"
+        - titre: "Régiments"
+          icone: flag
           url: /wiki/republique-galactique/la-grande-armee-de-la-republique/regiments/
           pages:
-            - { titre: "🏛️ ・ Hiérarchie 🆕", url: /wiki/republique-galactique/la-grande-armee-de-la-republique/regiments/hierarchie/ }
-            - { titre: "👥 ・ Escouades 🆕", url: /wiki/republique-galactique/la-grande-armee-de-la-republique/regiments/escouades/ }
-    - titre: "🎍 ・ Ordre Jedi 🆕"
+            - { titre: "Hiérarchie", icone: chevrons-up, url: /wiki/republique-galactique/la-grande-armee-de-la-republique/regiments/hierarchie/ }
+            - { titre: "Escouades", icone: users-round, url: /wiki/republique-galactique/la-grande-armee-de-la-republique/regiments/escouades/ }
+    - titre: "Ordre Jedi"
+      icone: sword
       url: /wiki/republique-galactique/ordre-jedi/
       pages:
-        - { titre: "💡 ・ Le conseil 🆕", url: /wiki/republique-galactique/ordre-jedi/le-conseil/ }
-    - { titre: "🌍 ・ Mondes 🆕", url: /wiki/republique-galactique/mondes/ }
+        - { titre: "Le conseil", icone: landmark, url: /wiki/republique-galactique/ordre-jedi/le-conseil/ }
+    - { titre: "Mondes", icone: globe, url: /wiki/republique-galactique/mondes/ }
 - titre: "Confédération des Systèmes Indépendants"
   pages:
-    - titre: "📜 ・ Histoire 🆕"
+    - titre: "Histoire"
+      icone: scroll-text
       url: /wiki/confederation-des-systemes-independants/histoire/
       pages:
-        - { titre: "👤 ・ Personnages importants 🆕", url: /wiki/confederation-des-systemes-independants/histoire/personnages-importants/ }
-    - { titre: "🌍 ・ Mondes 🆕", url: /wiki/confederation-des-systemes-independants/mondes/ }
+        - { titre: "Personnages importants", icone: user-round, url: /wiki/confederation-des-systemes-independants/histoire/personnages-importants/ }
+    - { titre: "Mondes", icone: globe, url: /wiki/confederation-des-systemes-independants/mondes/ }

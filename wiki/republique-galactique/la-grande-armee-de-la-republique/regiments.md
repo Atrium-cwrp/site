@@ -1,3 +1,3 @@
 ---
-title: "📯 ・ Régiments 🆕"
+title: "Régiments"
 ---

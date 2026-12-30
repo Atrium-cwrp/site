@@ -1,3 +1,3 @@
 ---
-title: "🌍 ・ Mondes 🆕"
+title: "Mondes"
 ---

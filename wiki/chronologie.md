@@ -1,3 +1,3 @@
 ---
-title: "⌛ ・ Chronologie 🆕"
+title: "Chronologie"
 ---
