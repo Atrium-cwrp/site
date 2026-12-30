@@ -88,7 +88,7 @@
 .article details > :not(summary) { margin: 0 16px 16px; }
 .article details > ul, .article details > ol { margin-left: 16px; }
 
-/* Liste des pages filles, comme « En préparation » sur l'accueil */
+/* Liste des pages filles */
 .article .cartes-wiki { border: 1px solid var(--filet); border-radius: 4px; overflow: hidden; }
 .article .cartes-wiki > * { display: grid; grid-template-columns: 24px 1fr auto; align-items: center; gap: 0 20px; margin: 0; padding: 22px 24px; background: var(--soute); color: var(--blanc); font-size: 18px; font-weight: 650; text-decoration: none; }
 .article .cartes-wiki > * + * { border-top: 1px solid var(--filet); }

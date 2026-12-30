@@ -85,12 +85,6 @@ h2 { font-size: 34px; font-weight: 750; font-stretch: 125%; line-height: 1.1; le
 .touches { display: flex; gap: 24px; padding: 12px 24px; border-top: 1px solid #cad4e2; font-size: 13px; }
 kbd { display: inline-block; min-width: 24px; margin-right: 4px; padding: 2px 6px; text-align: center; border-radius: 3px; background: #d3dcea; color: var(--soute); font: 600 12px/1.6 "Archivo", system-ui, sans-serif; }
 
-/* Travaux en préparation */
-.etapes li { display: grid; grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1.1fr); gap: 8px 24px; align-items: center; padding: 28px 24px; background: var(--soute); border: 1px solid var(--filet); }
-.etapes li + li { border-top: 0; }
-.etapes li:first-child { border-radius: 4px 4px 0 0; }
-.etapes li:last-child { border-radius: 0 0 4px 4px; }
-.etapes svg { width: 36px; height: 36px; fill: none; stroke: var(--platre); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 h3 { font-size: 21px; font-weight: 650; line-height: 1.25; }
 
 footer.colonne { display: flex; justify-content: space-between; gap: 24px 64px; margin-top: 112px; padding-block: 40px; font-size: 14px; color: var(--brume); }
@@ -118,8 +112,6 @@ footer a { white-space: nowrap; }
   .ouverture p { font-size: 18px; margin: 20px 0 24px; }
   .legende { margin-top: 40px; gap: 16px 28px; }
   h2 { font-size: 28px; }
-  .etapes li { grid-template-columns: 36px minmax(0, 1fr); padding: 20px; }
-  .etapes p { grid-column: 2; }
   .touches { display: none; }
   footer.colonne { flex-direction: column; margin-top: 88px; }
 }
