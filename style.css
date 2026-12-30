@@ -59,22 +59,17 @@ h1 { font-size: clamp(40px, 5.2vw, 80px); font-weight: 780; font-stretch: 125%; 
 section.colonne { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px 64px; padding-block: 112px 0; }
 h2 { font-size: 34px; font-weight: 750; font-stretch: 125%; line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; }
 
-/* Feuille de route : cinq bandes inclinées comme le logo (60 degrés), jusqu'au bord droit */
-#feuille-de-route { padding-top: 112px; }
-#feuille-de-route .colonne { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 16px 64px; align-items: end; }
-#feuille-de-route .colonne p { font-size: 20px; line-height: 1.5; }
-.frise { --h: 440px; --biais: 254px; display: flex; margin-top: 40px; padding-left: max(40px, 50% - 624px); list-style: none; overflow: hidden; }
-.frise li { --l: calc((100% - var(--biais)) / 5); position: relative; flex: none; width: calc(var(--l) + var(--biais) - 8px); margin-right: calc(8px - var(--biais)); height: var(--h); clip-path: polygon(var(--biais) 0, 100% 0, calc(100% - var(--biais)) 100%, 0 100%); }
-.frise li:last-child { width: calc(var(--l) + var(--biais)); margin-right: 0; clip-path: polygon(var(--biais) 0, 100% 0, 100% 100%, 0 100%); }
-.frise img { position: absolute; top: 0; left: calc(50% + 35px); height: 100%; width: auto; max-width: none; transform: translateX(-50%); }
-.frise div { position: absolute; left: 34px; bottom: 24px; }
-.frise .numero { margin-left: 55px; }
-.frise h3 { margin-left: 28px; }
-.frise .en-cours { margin-left: 92px; }
-.numero { display: block; color: var(--blanc); font-size: 60px; font-weight: 780; font-stretch: 125%; line-height: 1; letter-spacing: -.02em; }
-.frise h3 { font-size: 28px; font-weight: 750; font-stretch: 125%; line-height: 1.2; }
-.frise p { font-size: 15px; line-height: 1.4; color: var(--os); }
-.en-cours { display: inline-block; margin-bottom: 8px; padding: 3px 8px; border-radius: 3px; background: var(--platre); color: var(--soute); font-size: 13px; font-weight: 650; line-height: 1.4; }
+/* Feuille de route : une ligne, un point par étape (plein quand l'étape a commencé) */
+#feuille-de-route div > p { font-size: 20px; line-height: 1.5; }
+.frise { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 40px; list-style: none; }
+.frise li { position: relative; padding: 36px 12px 0 0; }
+.frise li::before { content: ""; position: absolute; top: 9px; left: 0; right: 0; height: 2px; background: var(--brume); }
+.frise li:last-child::before { content: none; }
+.frise li::after { content: ""; position: absolute; box-sizing: border-box; top: 0; left: 0; width: 20px; height: 20px; border: 2px solid var(--platre); border-radius: 50%; background: var(--soute); }
+.frise .commencee::after { background: var(--platre); }
+.numero { color: var(--brume); font-size: 15px; font-weight: 600; }
+.frise h3 { font-size: 24px; font-weight: 750; font-stretch: 125%; line-height: 1.25; }
+.frise p { margin-top: 4px; font-size: 15px; line-height: 1.4; }
 
 /* Panneau des questions */
 .fenetre { background: var(--platre); color: var(--encre); border-radius: 4px; overflow: hidden; }
@@ -119,20 +114,7 @@ footer a { white-space: nowrap; }
   .js .resultats button { grid-column: 1; width: auto; margin-right: 8px; }
   .js .resultats div { grid-column: 2; grid-row: 1 / -1; margin: -8px -8px -8px 0; max-width: none; padding: 28px 32px; border-left: 1px solid #cad4e2; font-size: 20px; line-height: 1.5; color: var(--soute); }
 }
-@media (max-width: 1200px) {
-  /* Bandes empilées : la frise se lit de haut en bas. */
-  .frise { display: block; padding-left: 0; }
-  .frise li, .frise li:last-child { width: 100%; height: 190px; margin: 0 0 -22px; clip-path: polygon(0 30px, 100% 0, 100% calc(100% - 30px), 0 100%); }
-  .frise li:last-child { margin-bottom: 0; }
-  .frise li { background: #0f2243; }
-  .frise img { top: -20px; left: 76%; height: 260px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%); mask-image: linear-gradient(90deg, transparent, #000 30%); }
-  .frise div { left: 40px; top: 50%; bottom: auto; transform: translateY(-50%); }
-  .frise .numero, .frise h3, .frise .en-cours { margin-left: 0; }
-  .frise .numero { font-size: 40px; }
-}
 @media (max-width: 1000px) {
-  #feuille-de-route { padding-top: 88px; }
-  #feuille-de-route .colonne { grid-template-columns: minmax(0, 1fr); }
   section.colonne { grid-template-columns: minmax(0, 1fr); padding-top: 88px; }
 }
 @media (max-width: 800px) {
@@ -143,8 +125,12 @@ footer a { white-space: nowrap; }
   .marque { font-size: 17px; gap: 8px; }
   .marque svg { width: 22px; }
   .ouverture { min-height: 100svh; padding: 44vw 20px 40px; }
-  .frise div { left: 20px; }
-  #feuille-de-route .colonne p { font-size: 18px; }
+  #feuille-de-route div > p { font-size: 18px; }
+  .frise { grid-template-columns: 1fr; margin-top: 32px; }
+  .frise li { padding: 0 0 32px 40px; }
+  .frise li:last-child { padding-bottom: 0; }
+  .frise li::before { top: 6px; bottom: -6px; left: 9px; right: auto; width: 2px; height: auto; }
+  .frise li::after { top: 2px; }
   .ouverture p { font-size: 18px; margin: 20px 0 24px; }
   .legende { margin-top: 40px; gap: 16px 28px; }
   h2 { font-size: 28px; }
