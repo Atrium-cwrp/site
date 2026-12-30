@@ -1,7 +1,9 @@
 # Réglages de GitHub Pages. Le wiki est généré à partir des fichiers Markdown du dossier wiki/.
 title: Atrium
 url: https://atrium-cwrp.github.io
-baseurl: /wiki
+# Nom du dépôt GitHub : à changer ici si le dépôt est renommé, sinon les liens du wiki cassent.
+baseurl: /site
+depot: https://github.com/Atrium-cwrp/site
 lang: fr
 permalink: pretty
 exclude: [README.md]
