@@ -45,8 +45,9 @@ nav a { color: var(--os); padding-block: 8px; }
 
 /* Ouverture : le relief, dont le sommet est le logo */
 .ouverture { position: relative; min-height: min(100vh, 1000px); min-height: min(100svh, 1000px); display: flex; align-items: flex-end; padding: 140px max(40px, 50% - 624px) 56px; overflow: hidden; }
-/* Le relief est une île entière : il n'est jamais plus haut que l'ouverture, donc jamais coupé en bas. */
-.ouverture img { position: absolute; top: 0; right: max(0px, 50% - 900px); height: min(100%, 62vw); width: auto; max-width: none; }
+/* Le relief n'est jamais plus haut que l'ouverture, donc jamais coupé en bas. À droite, il dépasse toujours de l'écran :
+   48,936 % = la part de l'image (2300 sur 4700) prévue pour les écrans très larges. */
+.ouverture img { position: absolute; top: 0; right: max(0px, 50% - 900px); height: min(100%, 62vw); width: auto; max-width: none; transform: translateX(48.936%); }
 .ouverture > div { position: relative; z-index: 1; width: 100%; }
 h1 { font-size: clamp(40px, 5.2vw, 80px); font-weight: 780; font-stretch: 125%; line-height: 1; letter-spacing: -.02em; max-width: 9.5em; text-wrap: balance; }
 .ouverture p { font-size: 20px; line-height: 1.5; max-width: 27em; margin: 24px 0 32px; }
@@ -116,7 +117,7 @@ footer a { white-space: nowrap; }
 }
 @media (max-width: 560px) {
   .ouverture { padding-top: calc(66vw + 24px); }
-  .ouverture img { right: 0; width: 100%; height: auto; }
+  .ouverture img { right: 0; width: 100%; height: auto; transform: none; }
 }
 @media (max-width: 400px) { nav { gap: 12px; } .barre { font-size: 14px; } }
 @media (max-width: 350px) { .barre { gap: 8px; font-size: 13px; } nav { gap: 8px; } .marque { font-size: 15px; gap: 6px; } }
