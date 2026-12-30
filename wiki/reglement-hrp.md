@@ -2,7 +2,6 @@
 title: "Règlement HRP"
 description: "Les règles de la communauté d’Atrium en dehors du roleplay : respect, langage, salons, sanctions et confidentialité."
 description_visible: false
-banniere: /images/wiki/reglement-hrp.webp
 ---
 
 ---

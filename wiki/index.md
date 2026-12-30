@@ -2,7 +2,6 @@
 title: "Wiki"
 description: "Le wiki d’Atrium : le règlement, les guides et l’univers du serveur roleplay."
 description_visible: false
-banniere: /images/wiki/wiki.webp
 ---
 
 ---
