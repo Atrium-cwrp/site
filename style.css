@@ -71,6 +71,11 @@ h2 { font-size: 34px; font-weight: 750; font-stretch: 125%; line-height: 1.1; le
 .resultats button:hover { background: #dbe3ee; }
 .resultats div { padding: 8px 16px 16px; max-width: 36em; }
 .resultats p + p { margin-top: 16px; }
+/* Réponse complète, à déplier sous le résumé */
+.resultats details { margin-top: 20px; font-size: 16px; line-height: 1.6; color: var(--encre); }
+.resultats summary + p { margin-top: 12px; }
+.resultats summary { width: fit-content; color: var(--coque); font-weight: 600; cursor: pointer; }
+.resultats summary:hover { text-decoration: underline; text-underline-offset: 4px; }
 .fenetre a { color: var(--coque); font-weight: 600; text-decoration-color: currentColor; }
 .js .resultats li:not(.choisi) div { display: none; }
 .js .choisi button { background: var(--coque); color: var(--blanc); }
@@ -93,8 +98,11 @@ footer p:first-child { max-width: 46em; }
 footer a { white-space: nowrap; }
 
 @media (min-width: 1001px) {
-  .js .resultats { position: relative; width: 42%; min-height: 312px; border-right: 1px solid #cad4e2; }
-  .js .resultats div { position: absolute; left: 100%; top: 0; width: calc(100% / .42 * .58); max-width: none; padding: 28px 32px; font-size: 20px; line-height: 1.5; color: var(--soute); }
+  /* Questions à gauche, réponse à droite : la dernière ligne absorbe la hauteur des longues réponses. */
+  .js .resultats { display: grid; grid-template-columns: 42fr 58fr; grid-template-rows: repeat(40, auto) 1fr; min-height: 312px; }
+  .js .resultats li { display: contents; }
+  .js .resultats button { grid-column: 1; width: auto; margin-right: 8px; }
+  .js .resultats div { grid-column: 2; grid-row: 1 / -1; margin: -8px -8px -8px 0; max-width: none; padding: 28px 32px; border-left: 1px solid #cad4e2; font-size: 20px; line-height: 1.5; color: var(--soute); }
 }
 @media (max-width: 1000px) {
   section.colonne { grid-template-columns: minmax(0, 1fr); padding-top: 88px; }
