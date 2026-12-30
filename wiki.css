@@ -2,7 +2,6 @@
 .wiki { --cote: 264px; }
 .evitement { position: absolute; left: -999px; z-index: 3; background: var(--os); color: var(--soute); padding: 12px 16px; border-radius: 4px; }
 .evitement:focus { left: 16px; top: 16px; }
-.barre nav a[aria-current] { color: var(--blanc); text-decoration: underline; text-decoration-color: var(--brume); text-underline-offset: 8px; }
 
 .cadre { display: grid; grid-template-columns: var(--cote) minmax(0, 1fr) 200px; gap: 0 56px; max-width: 1328px; margin: 0 auto; padding: 48px 24px 96px; }
 
@@ -139,3 +138,4 @@
 .cote kbd { background: var(--tole); color: var(--os); }
 .wiki .colonne { padding-inline: 24px; }
 .wiki .barre { padding-inline: max(24px, 50% - 640px); }
+@media (max-width: 350px) { .wiki .barre { padding-inline: 12px; } }
