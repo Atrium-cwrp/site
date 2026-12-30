@@ -36,7 +36,7 @@ a:hover { text-decoration-color: var(--blanc); }
 .barre { position: fixed; z-index: 2; top: 16px; left: 50%; transform: translateX(-50%); width: min(720px, 100% - 32px); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 8px 8px 8px 16px; border: 1px solid var(--filet); border-radius: 12px; background: rgba(4, 5, 6, .55); -webkit-backdrop-filter: blur(48px); backdrop-filter: blur(48px); font-size: 14px; font-weight: 500; }
 .barre a:not(.bouton) { text-decoration: none; }
 .marque { display: flex; align-items: center; gap: 8px; }
-.marque svg { width: 16px; fill: var(--corail); }
+.marque svg { width: 20px; fill: var(--blanc); }
 nav { display: flex; gap: 24px; }
 nav a { color: var(--brume); padding-block: 8px; }
 nav a:hover { color: var(--blanc); }
