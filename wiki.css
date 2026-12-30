@@ -138,4 +138,4 @@
 }
 .cote kbd { background: var(--tole); color: var(--os); }
 .wiki .colonne { padding-inline: 24px; }
-.wiki .barre { padding-inline: max(24px, 50vw - 640px); }
+.wiki .barre { padding-inline: max(24px, 50% - 640px); }
