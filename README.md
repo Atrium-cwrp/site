@@ -10,8 +10,8 @@ Site et wiki du serveur roleplay Atrium, sur s&box.
 - `wiki.css`, `wiki.js`, `_layouts/`, `_includes/` : l'apparence et le fonctionnement du wiki
 - `_includes/wiki-icone.html` : les icônes du menu, tirées de Lucide, sous licence ISC
 - `404.html` : la page affichée quand une adresse n’existe pas
-- `fonts/` : les polices Inter et Geist Mono, sous licence SIL Open Font License
-- `images/` : le visuel d'ouverture, créé pour ce site
+- `fonts/` : les polices Archivo et Inter (pour le « & »), sous licence SIL Open Font License
+- `images/` : le relief dont le sommet est le logo et les courbes de niveau du fond, créés pour ce site
 
 ## Modifier le wiki
 

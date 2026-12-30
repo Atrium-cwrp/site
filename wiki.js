@@ -25,7 +25,7 @@ if (titres.length > 1) {
     li.className = h.tagName === "H3" ? "n3" : "n2";
     const a = document.createElement("a");
     a.href = "#" + h.id;
-    a.textContent = h.textContent;
+    a.textContent = h.textContent.replace(/ ([?!:;])/g, "\u00a0$1");
     li.append(a);
     plan.querySelector("ul").append(li);
   }

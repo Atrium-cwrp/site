@@ -1,113 +1,120 @@
-@font-face { font-family: "Inter"; src: url("fonts/inter-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Inter"; src: url("fonts/inter-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Geist Mono"; src: url("fonts/geist-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+/* Thème d'Atrium : une carte en relief, rouge comme les croiseurs, blanche comme les armures. */
+@font-face { font-family: "Archivo"; src: url("fonts/archivo-latin.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+/* Le « & » d'Archivo se lit mal dans « s&box » : il vient d'Inter. */
+@font-face { font-family: "Archivo"; src: url("fonts/inter-esperluette.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; unicode-range: U+26; }
 
 :root {
-  --noir: #040506;
-  --encre: #07080a;
-  --obsidienne: #111214;
-  --graphite: #1b1c1e;
-  --filet: #363739;
-  --fer: #454647;
-  --cendre: #9c9c9d;
-  --brume: #e6e6e6;
+  --soute: #2e0d10;   /* fond */
+  --cale: #240a0c;    /* panneaux en creux */
+  --tole: #471719;    /* panneaux en avant */
+  --filet: #6d2e2d;   /* traits */
+  --coque: #a8362b;   /* rouge vif */
+  --rose: #d3aaa3;    /* texte secondaire */
+  --os: #ecdfda;      /* texte */
+  --platre: #f2efed;  /* panneaux clairs, boutons */
+  --encre: #5b3a38;   /* texte secondaire sur plâtre */
   --blanc: #ffffff;
-  --corail: #ff6363;
-  --braise: #452324;
-  --touche: rgba(255, 255, 255, .05) 0 1px 0 0 inset, rgba(255, 255, 255, .25) 0 0 0 1px, rgba(0, 0, 0, .2) 0 -1px 0 0 inset;
+  --ocre: #f2b04a;    /* contour du clavier */
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 96px; }
-body { background: var(--noir) url("images/topographie.svg?v=2") 50% 0 / 1800px 1500px; color: var(--cendre); font: 400 16px/1.6 "Inter", system-ui, sans-serif; }
+body { background: var(--soute) url("images/topographie.svg?v=3") 50% 0 / 1800px 1500px; color: var(--os); font: 400 16px/1.6 "Archivo", system-ui, sans-serif; }
 ul { list-style: none; }
 img, svg { display: block; }
 h1, h2, h3 { color: var(--blanc); }
-a { color: var(--blanc); text-underline-offset: 4px; text-decoration-color: var(--cendre); }
+a { color: var(--blanc); text-underline-offset: 4px; text-decoration-color: var(--rose); }
 a:hover { text-decoration-color: var(--blanc); }
-:focus-visible { outline: 2px solid var(--blanc); outline-offset: 2px; }
-.colonne { max-width: 1248px; margin: 0 auto; padding-inline: 24px; }
+:focus-visible { outline: 3px solid var(--ocre); outline-offset: 2px; }
+.colonne { max-width: 1328px; margin: 0 auto; padding-inline: 40px; }
 
-.bouton { display: inline-block; background: var(--brume); color: var(--noir); font-size: 14px; font-weight: 500; line-height: 1.15; letter-spacing: .014em; padding: 12px 16px; border-radius: 8px; text-decoration: none; transition: background-color .15s; }
-.bouton:hover { background: var(--blanc); }
+.bouton { display: inline-block; background: var(--platre); color: var(--soute); font-size: 16px; font-weight: 650; line-height: 1.2; padding: 14px 20px; border-radius: 4px; text-decoration: none; transition: background-color .15s, color .15s; }
+.bouton:hover { background: var(--coque); color: var(--blanc); }
 
-/* Barre flottante */
-.barre { position: fixed; z-index: 2; top: 16px; left: 50%; transform: translateX(-50%); width: min(720px, 100% - 32px); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 8px 8px 8px 16px; border: 1px solid var(--filet); border-radius: 12px; background: rgba(4, 5, 6, .55); -webkit-backdrop-filter: blur(48px); backdrop-filter: blur(48px); font-size: 14px; font-weight: 500; }
+/* En-tête */
+.barre { position: sticky; z-index: 2; top: 0; display: flex; align-items: center; gap: 40px; padding: 12px max(40px, 50vw - 624px); background: var(--soute); border-bottom: 1px solid var(--filet); font-size: 15px; font-weight: 550; }
+.accueil .barre { position: absolute; inset: 0 0 auto; background: none; border: 0; padding-block: 24px; }
 .barre a:not(.bouton) { text-decoration: none; }
-.marque { display: flex; align-items: center; gap: 8px; }
-.marque svg { width: 20px; fill: var(--blanc); }
-nav { display: flex; gap: 24px; }
-nav a { color: var(--brume); padding-block: 8px; }
-nav a:hover { color: var(--blanc); }
-.barre .bouton { justify-self: end; padding: 8px 12px; }
+.marque { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 750; font-stretch: 125%; }
+.marque svg { width: 26px; fill: var(--blanc); }
+nav { display: flex; gap: 28px; }
+nav a { color: var(--os); padding-block: 8px; }
+.barre nav a:hover { color: var(--blanc); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.barre .bouton { margin-left: auto; padding: 10px 14px; font-size: 15px; }
 
-/* Ouverture */
-.ouverture { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 120px 24px 80px; text-align: center; overflow: hidden; }
-.ouverture picture { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(#000 65%, transparent); mask-image: linear-gradient(#000 65%, transparent); }
-.ouverture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.ouverture > div { position: relative; z-index: 1; }
-h1 { font-size: 56px; font-weight: 400; line-height: 1.17; letter-spacing: .22px; max-width: 13em; margin: 0 auto; text-wrap: balance; }
-.ouverture p { color: var(--brume); font-size: 18px; max-width: 28em; margin: 24px auto 32px; text-wrap: balance; }
-.infos { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 24px; font: 400 12px/1.6 "Geist Mono", ui-monospace, monospace; letter-spacing: .017em; color: var(--brume); }
-.infos li + li::before { content: "|"; margin-inline: 12px; color: var(--cendre); }
+/* Ouverture : le relief, dont le sommet est le logo */
+.ouverture { position: relative; min-height: min(100vh, 1000px); min-height: min(100svh, 1000px); display: flex; align-items: flex-end; padding: 140px max(40px, 50vw - 624px) 56px; overflow: hidden; }
+.ouverture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 75% 0; }
+.ouverture > div { position: relative; z-index: 1; width: 100%; }
+h1 { font-size: clamp(40px, 5.2vw, 80px); font-weight: 780; font-stretch: 125%; line-height: 1; letter-spacing: -.02em; max-width: 9.5em; text-wrap: balance; }
+.ouverture p { font-size: 20px; line-height: 1.5; max-width: 27em; margin: 24px 0 32px; }
+.legende { display: flex; flex-wrap: wrap; gap: 16px 48px; margin-top: 64px; }
+.legende dt { color: var(--rose); font-size: 14px; }
+.legende dd { color: var(--blanc); font-weight: 600; }
 
-/* Sections */
-section.colonne { padding-block: 120px 0; }
-h2 { font-size: 32px; font-weight: 400; line-height: 1.15; margin-bottom: 40px; }
+/* Sections : titre à gauche, contenu à droite */
+section.colonne { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px 64px; padding-block: 112px 0; }
+h2 { font-size: 34px; font-weight: 750; font-stretch: 125%; line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; }
 
-/* Fenêtre de questions */
-.fenetre { position: relative; background: var(--encre); border-radius: 16px; box-shadow: var(--touche); overflow: hidden; }
-.champ { border-bottom: 1px solid var(--graphite); }
-.champ input { width: 100%; background: none; border: 0; color: var(--blanc); font: 400 18px/1.2 "Inter", system-ui, sans-serif; padding: 24px; }
-.champ input::placeholder { color: var(--cendre); opacity: 1; }
+/* Panneau des questions */
+.fenetre { background: var(--platre); color: var(--encre); border-radius: 4px; overflow: hidden; }
+.champ { border-bottom: 1px solid #d9cfcb; }
+.champ input { width: 100%; background: none; border: 0; color: var(--soute); font: 400 18px/1.2 "Archivo", system-ui, sans-serif; padding: 22px 24px; }
+.champ input::placeholder { color: var(--encre); opacity: 1; }
 .champ input:focus-visible { outline: none; }
-.champ:focus-within { background: var(--obsidienne); }
+.champ:focus-within { background: var(--blanc); box-shadow: inset 0 -2px var(--coque); }
 .resultats { padding: 8px; }
-.resultats button { display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 8px; color: var(--brume); font: 500 16px/1.4 "Inter", system-ui, sans-serif; padding: 12px 16px; cursor: pointer; }
-.resultats button:hover { background: var(--obsidienne); }
+.resultats button { display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 4px; color: var(--soute); font: 600 16px/1.4 "Archivo", system-ui, sans-serif; padding: 12px 16px; cursor: pointer; }
+.resultats button:hover { background: #e4dbd8; }
 .resultats div { padding: 8px 16px 16px; max-width: 36em; }
 .resultats p + p { margin-top: 16px; }
+.fenetre a { color: var(--coque); font-weight: 600; text-decoration-color: currentColor; }
 .js .resultats li:not(.choisi) div { display: none; }
-.js .choisi button { background: var(--braise); color: var(--blanc); }
+.js .choisi button { background: var(--coque); color: var(--blanc); }
+.fenetre :focus-visible { outline-color: var(--soute); }
 .vide:empty { display: none; }
 .vide { padding: 8px 24px 24px; }
-.touches { display: flex; gap: 24px; padding: 12px 24px; border-top: 1px solid var(--graphite); font-size: 13px; }
-kbd { display: inline-block; min-width: 24px; margin-right: 4px; padding: 2px 6px; text-align: center; border-radius: 6px; background: var(--graphite); color: var(--blanc); font: 400 12px/1.6 "Geist Mono", ui-monospace, monospace; }
+.touches { display: flex; gap: 24px; padding: 12px 24px; border-top: 1px solid #d9cfcb; font-size: 13px; }
+kbd { display: inline-block; min-width: 24px; margin-right: 4px; padding: 2px 6px; text-align: center; border-radius: 3px; background: #e0d6d3; color: var(--soute); font: 600 12px/1.6 "Archivo", system-ui, sans-serif; }
 
-/* Cartes */
-.cartes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.cartes li { padding: 24px; background: var(--encre); border-radius: 16px; box-shadow: var(--touche); }
-.cartes svg { width: 64px; height: 64px; padding: 20px; border-radius: 50%; background: var(--obsidienne); fill: none; stroke: var(--brume); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-h3 { font-size: 20px; font-weight: 500; line-height: 1.2; letter-spacing: .2px; margin: 64px 0 8px; }
+/* Travaux en préparation */
+.etapes li { display: grid; grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1.1fr); gap: 8px 24px; align-items: center; padding: 28px 24px; background: var(--soute); border: 1px solid var(--filet); }
+.etapes li + li { border-top: 0; }
+.etapes li:first-child { border-radius: 4px 4px 0 0; }
+.etapes li:last-child { border-radius: 0 0 4px 4px; }
+.etapes svg { width: 36px; height: 36px; fill: none; stroke: var(--platre); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+h3 { font-size: 21px; font-weight: 650; line-height: 1.25; }
 
-footer.colonne { display: flex; justify-content: space-between; gap: 24px 64px; margin-top: 120px; padding-block: 40px; font-size: 14px; }
+footer.colonne { display: flex; justify-content: space-between; gap: 24px 64px; margin-top: 112px; padding-block: 40px; font-size: 14px; color: var(--rose); }
 footer p:first-child { max-width: 46em; }
 footer a { white-space: nowrap; }
 
-@media (min-width: 801px) {
-  .js .fenetre { --liste: 42%; }
-  .js .resultats { position: relative; width: var(--liste); min-height: 312px; border-right: 1px solid var(--graphite); }
-  .js .resultats div { position: absolute; left: 100%; top: 0; width: calc(100% / .42 * .58); max-width: none; padding: 32px 40px; font-size: 20px; color: var(--brume); }
-  .js .resultats div p { max-width: 26em; }
+@media (min-width: 1001px) {
+  .js .resultats { position: relative; width: 42%; min-height: 312px; border-right: 1px solid #d9cfcb; }
+  .js .resultats div { position: absolute; left: 100%; top: 0; width: calc(100% / .42 * .58); max-width: none; padding: 28px 32px; font-size: 20px; line-height: 1.5; color: var(--soute); }
+}
+@media (max-width: 1000px) {
+  section.colonne { grid-template-columns: minmax(0, 1fr); padding-top: 88px; }
 }
 @media (max-width: 800px) {
-  .cartes { grid-template-columns: 1fr; }
-  .touches { display: none; }
-  h3 { margin-top: 24px; }
-  section.colonne { padding-top: 80px; }
-  footer.colonne { flex-direction: column; margin-top: 80px; }
-}
-@media (max-width: 700px) {
-  h1 { font-size: 40px; }
-  .barre { grid-template-columns: 1fr auto; }
+  .colonne { padding-inline: 20px; }
+  .barre, .accueil .barre { padding-inline: 20px; gap: 16px; justify-content: space-between; }
   .barre .bouton { display: none; }
-  .barre { padding-right: 16px; }
   nav { gap: 16px; }
+  .marque { font-size: 17px; gap: 8px; }
+  .marque svg { width: 22px; }
+  .ouverture { min-height: 100svh; padding: 380px 20px 40px; }
+  .ouverture img { object-position: 50% 0; }
+  .ouverture p { font-size: 18px; margin: 20px 0 24px; }
+  .legende { margin-top: 40px; gap: 16px 28px; }
+  h2 { font-size: 28px; }
+  .etapes li { grid-template-columns: 36px minmax(0, 1fr); padding: 20px; }
+  .etapes p { grid-column: 2; }
+  .touches { display: none; }
+  footer.colonne { flex-direction: column; margin-top: 88px; }
 }
-@media (max-width: 480px) {
-  .infos { flex-direction: column; gap: 4px; }
-  .infos li + li::before { content: none; }
-}
+@media (max-width: 400px) { nav { gap: 12px; } .barre { font-size: 14px; } }
+@media (max-width: 350px) { .barre { gap: 8px; font-size: 13px; } nav { gap: 8px; } .marque { font-size: 15px; gap: 6px; } }
 @media (hover: none) { .touches { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
