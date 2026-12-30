@@ -38,12 +38,10 @@ a:hover { text-decoration-color: var(--blanc); }
 .barre a:not(.bouton) { text-decoration: none; }
 .marque { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 750; font-stretch: 125%; }
 .marque svg { width: 26px; fill: var(--blanc); }
-.barre nav { flex: 1; display: flex; align-items: center; gap: 28px; }
-.barre nav a:not(.bouton) { color: var(--os); padding-block: 8px; }
-.barre nav a:not(.bouton):hover { color: var(--blanc); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
-.externe { margin-left: auto; }
-.barre .bouton { padding: 10px 20px; font-size: 15px; }
-.barre .bouton[aria-current] { background: var(--coque); color: var(--blanc); }
+nav { display: flex; gap: 28px; }
+nav a { color: var(--os); padding-block: 8px; }
+.barre nav a:hover { color: var(--blanc); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.barre .bouton { margin-left: auto; padding: 10px 14px; font-size: 15px; }
 
 /* Ouverture : le relief, dont le sommet est le logo */
 .ouverture { position: relative; min-height: min(100vh, 1000px); min-height: min(100svh, 1000px); display: flex; align-items: flex-end; padding: 140px max(40px, 50% - 624px) 56px; overflow: hidden; }
@@ -104,9 +102,8 @@ footer a { white-space: nowrap; }
 @media (max-width: 800px) {
   .colonne { padding-inline: 20px; }
   .barre, .accueil .barre { padding-inline: 20px; gap: 16px; justify-content: space-between; }
-  .externe { display: none; }
-  .barre nav { justify-content: flex-end; gap: 16px; }
-  .barre .bouton { padding: 8px 12px; font-size: inherit; }
+  .barre .bouton { display: none; }
+  nav { gap: 16px; }
   .marque { font-size: 17px; gap: 8px; }
   .marque svg { width: 22px; }
   .ouverture { min-height: 100svh; padding: 44vw 20px 40px; }
@@ -122,7 +119,7 @@ footer a { white-space: nowrap; }
   .ouverture { padding-top: calc(66vw + 24px); }
   .ouverture img { right: 0; width: 100%; height: auto; transform: none; }
 }
-@media (max-width: 400px) { .barre nav { gap: 12px; } .barre { font-size: 14px; } }
-@media (max-width: 350px) { .accueil .barre { padding-inline: 12px; } .barre .bouton { padding: 6px 8px; } .barre { gap: 8px; font-size: 13px; } .barre nav { gap: 8px; } .marque { font-size: 15px; gap: 6px; } }
+@media (max-width: 400px) { nav { gap: 12px; } .barre { font-size: 14px; } }
+@media (max-width: 350px) { .barre { gap: 8px; font-size: 13px; } nav { gap: 8px; } .marque { font-size: 15px; gap: 6px; } }
 @media (hover: none) { .touches { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
