@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atrium, serveur roleplay sur s&amp;box</title>
 <meta name="description" content="Atrium est un serveur roleplay francophone en développement sur s&amp;box, inspiré de Star Wars&nbsp;: The Clone Wars.">
-<meta name="theme-color" content="#f6f8f7">
+<meta name="theme-color" content="#040506">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Atrium, serveur roleplay sur s&amp;box">
 <meta property="og:description" content="Un serveur roleplay francophone en développement, inspiré de Star Wars&nbsp;: The Clone Wars.">
@@ -13,58 +13,68 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
 <body>
 <header class="barre">
-<div class="colonne">
-<a class="marque" href="./">atrium</a>
+<a class="marque" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l7 14h-3.6L8 7.8 4.6 15H1z"/></svg>Atrium</a>
 <nav aria-label="Sections">
-<a href="#serveur"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 3.5h15v5h-15zM2.5 11.5h15v5h-15zM5 6h2M5 14h2"/></svg>serveur</a>
-<a href="#projet"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 2.5h6v6h-6zM11.5 2.5h6v6h-6zM2.5 11.5h6v6h-6zM11.5 11.5h6v6h-6z"/></svg>projet</a>
-<a href="https://sbox.game"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5l7 4v7l-7 4-7-4v-7zM3 6.5l7 4 7-4M10 10.5v7"/></svg>s&amp;box</a>
+<a href="#questions">Questions</a>
+<a href="#avancement">Avancement</a>
 </nav>
-</div>
+<a class="bouton" href="https://sbox.game">Découvrir s&amp;box</a>
 </header>
 
 <main>
-<div class="vitrine">
-<img src="images/vaisseau.webp" width="2200" height="1100" alt="Vaisseau léger blanc à deux moteurs, sur fond noir" fetchpriority="high">
-<p>Atrium</p>
-</div>
-
-<section class="colonne presentation" id="serveur">
-<h1>Un serveur roleplay sur s&amp;box, inspiré de Star Wars&nbsp;: The Clone Wars</h1>
+<section class="ouverture">
+<picture>
+<source media="(max-width: 700px)" srcset="images/ouverture-mobile.webp">
+<img src="images/ouverture.webp" width="1920" height="1080" alt="" fetchpriority="high">
+</picture>
 <div>
-<p>Tu crées ton personnage, puis tu lui inventes une histoire avec les autres joueurs. Atrium est francophone et se jouera dans s&amp;box, la plateforme de jeu de Facepunch.</p>
-<p class="petit"><a href="https://sbox.game">découvrir s&amp;box</a></p>
+<h1>Écris ton histoire dans la guerre des clones.</h1>
+<p>Atrium est un serveur roleplay francophone sur s&amp;box, inspiré de Star Wars&nbsp;: The Clone Wars.</p>
+<a class="bouton" href="#avancement">Voir l’avancement</a>
+<ul class="infos"><li>En développement</li><li>Se jouera sur s&amp;box</li><li>Projet de fan</li></ul>
 </div>
 </section>
 
-<!-- Avertissement : à retirer le jour de l'ouverture. -->
-<aside class="colonne avis">
-<svg viewBox="0 0 120 104" aria-hidden="true"><path d="M60 0L120 104H0Z" fill="#f0a800"/><path d="M57 38h6l-1 34h-4zM57 79h6v6h-6z"/></svg>
-<div>
-<h2>Le serveur n’est pas encore ouvert</h2>
-<p class="petit">Atrium est en développement. Son ouverture sera annoncée sur cette page.</p>
+<section class="colonne" id="questions">
+<h2>Questions sur le serveur</h2>
+<div class="fenetre">
+<div class="champ" hidden>
+<input type="text" id="recherche" placeholder="Chercher une question" aria-label="Chercher une question" autocomplete="off" spellcheck="false">
 </div>
-</aside>
+<!-- Pour ajouter une question, copie un bloc <li>, puis change le bouton et la réponse. -->
+<ul class="resultats">
+<li><button type="button">Quand ouvre le serveur&nbsp;?</button><div><p>Aucune date n’est fixée. Atrium est en développement, et son ouverture sera annoncée sur cette page.</p></div></li>
+<li><button type="button">Que fait-on sur Atrium&nbsp;?</button><div><p>Du roleplay. Tu crées ton personnage, tu lui donnes une histoire, puis tu la joues avec les autres.</p></div></li>
+<li><button type="button">Dans quel univers se passe le jeu&nbsp;?</button><div><p>Atrium s’inspire de Star Wars&nbsp;: The Clone Wars.</p></div></li>
+<li><button type="button">Où se joue Atrium&nbsp;?</button><div><p>Dans s&amp;box, la plateforme de jeu de Facepunch.</p><p><a href="https://sbox.game">Découvrir s&amp;box</a></p></div></li>
+<li><button type="button">En quelle langue joue-t-on&nbsp;?</button><div><p>En français.</p></div></li>
+<li><button type="button">Le projet est-il officiel&nbsp;?</button><div><p>Non. Atrium est un projet de fan, sans lien avec Lucasfilm, Disney ou Facepunch.</p></div></li>
+</ul>
+<p class="vide" role="status"></p>
+<p class="touches" hidden><span><kbd>↑</kbd><kbd>↓</kbd> Changer de question</span><span><kbd>Échap</kbd> Effacer la recherche</span></p>
+</div>
+</section>
 
-<section class="colonne" id="projet">
-<h2 class="titre">En préparation</h2>
-<!-- Pour ajouter un élément, copie un bloc <li>, puis change l'image et les textes. -->
-<ul class="grille">
+<section class="colonne" id="avancement">
+<h2>En préparation</h2>
+<!-- Pour ajouter un élément, copie un bloc <li>, puis change l'icône et les textes. -->
+<ul class="cartes">
 <li>
-<img src="images/balise.webp" width="1000" height="1000" loading="lazy" alt="Radio de terrain blanche avec un écran de détection et une molette">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1"/></svg>
 <h3>Interface d’exploration</h3>
 <p>Tes ressources, ta mission en cours et tes repères, affichés pendant le jeu.</p>
 </li>
 <li>
-<img src="images/visage.webp" width="1000" height="1000" loading="lazy" alt="Tête de mannequin sans traits, à côté d’une règle de mesure">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0v4a7 7 0 0 1-14 0zM9 11.5h.01M15 11.5h.01M9.5 16h5"/></svg>
 <h3>Création du visage</h3>
 <p>Le menu où tu choisis les traits de ton personnage.</p>
 </li>
 <li>
-<img src="images/niveau.webp" width="1000" height="1000" loading="lazy" alt="Jetons hexagonaux empilés, celui de devant porte trois chevrons">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11l7-6 7 6M5 16l7-6 7 6M5 21l7-6 7 6"/></svg>
 <h3>Montée de niveau</h3>
 <p>L’écran qui montre ton nouveau niveau et tes récompenses.</p>
 </li>
@@ -72,11 +82,9 @@
 </section>
 </main>
 
-<footer>
-<div class="colonne">
+<footer class="colonne">
 <p>Atrium est un projet de fan, non officiel. Il n’est ni affilié à Lucasfilm, Disney ou Facepunch, ni approuvé par eux. Star Wars et The Clone Wars appartiennent à Lucasfilm.</p>
-<p><a href="https://github.com/Powerl3ss/AtriumWiki">code du site</a></p>
-</div>
+<p><a href="https://github.com/Powerl3ss/AtriumWiki">Code du site</a></p>
 </footer>
 </body>
 </html>
