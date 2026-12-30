@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }} | Wiki Atrium</title>
+{%- if page.description %}
+<meta name="description" content="{{ page.description | escape }}">
+<meta property="og:description" content="{{ page.description | escape }}">
+{%- endif %}
+<meta name="theme-color" content="#040506">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{ page.title | escape }} | Wiki Atrium">
+<meta property="og:image" content="{{ '/images/partage.jpg' | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/wiki.css' | relative_url }}">
+<script src="{{ '/wiki.js' | relative_url }}" data-index="{{ '/wiki/recherche.json' | relative_url }}" defer></script>
+</head>
+<body class="wiki">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+<a class="marque" href="{{ '/' | relative_url }}"><svg viewBox="239 230 546 473" aria-hidden="true"><path d="M512 230.5L784.5 703H705L512 369.5L360 633H586L626 703H239.5Z"/></svg>Atrium</a>
+<nav aria-label="Sections">
+<a href="{{ '/wiki/' | relative_url }}" aria-current="true">Wiki</a>
+<a href="{{ '/' | relative_url }}#questions">Questions</a>
+<a href="{{ '/' | relative_url }}#avancement">Avancement</a>
+</nav>
+<a class="bouton" href="https://sbox.game">Découvrir s&amp;box</a>
+</header>
+
+<div class="cadre">
+<aside class="cote">
+<button type="button" class="ouvrir-recherche" hidden><span>Rechercher</span><kbd>Ctrl K</kbd></button>
+<details class="sommaire" open>
+<summary>Pages du wiki</summary>
+<nav aria-label="Pages du wiki">
+{%- for groupe in site.data.wiki %}
+{%- if groupe.titre %}<p>{{ groupe.titre | escape }}</p>{% endif %}
+{% include wiki-menu.html pages=groupe.pages %}
+{%- endfor %}
+</nav>
+</details>
+</aside>
+
+<main id="contenu">
+<article class="article">
+{%- if page.cover %}<img class="couverture" src="{{ page.cover | relative_url }}" alt="">{% endif %}
+<h1>{{ page.title | escape }}</h1>
+{%- if page.description %}<p class="chapeau">{{ page.description | escape }}</p>{% endif %}
+{{ content }}
+</article>
+{%- capture plat %}{% for groupe in site.data.wiki %}{% include wiki-plat.html pages=groupe.pages %}{% endfor %}{% endcapture %}
+{%- assign liste = plat | strip_newlines | split: "¶" %}
+{%- assign avant = nil %}{% assign apres = nil %}{% assign trouve = false %}
+{%- for l in liste %}
+{%- assign m = l | split: "¦" %}
+{%- if trouve %}{% assign apres = m %}{% break %}{% endif %}
+{%- if m[0] == page.url %}{% assign trouve = true %}{% else %}{% assign avant = m %}{% endif %}
+{%- endfor %}
+{%- if trouve and avant or apres %}
+<nav class="suite" aria-label="Page précédente et suivante">
+{%- if avant %}<a class="avant" rel="prev" href="{{ avant[0] | relative_url }}"><span>Précédent</span>{{ avant[1] }}</a>{% endif %}
+{%- if apres %}<a class="apres" rel="next" href="{{ apres[0] | relative_url }}"><span>Suivant</span>{{ apres[1] }}</a>{% endif %}
+</nav>
+{%- endif %}
+</main>
+
+<nav class="plan" aria-label="Sur cette page" hidden><p>Sur cette page</p><ul></ul></nav>
+</div>
+
+<dialog class="recherche" aria-label="Rechercher dans le wiki">
+<div class="champ"><input type="text" placeholder="Rechercher dans le wiki" aria-label="Rechercher dans le wiki" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="trouvailles"></div>
+<ul id="trouvailles" role="listbox" aria-label="Résultats"></ul>
+<p class="vide" role="status"></p>
+<p class="touches"><span><kbd>↑</kbd><kbd>↓</kbd> Choisir</span><span><kbd>Entrée</kbd> Ouvrir</span><span><kbd>Échap</kbd> Fermer</span></p>
+</dialog>
+</body>
+</html>

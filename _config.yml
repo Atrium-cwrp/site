@@ -1,0 +1,13 @@
+# Réglages de GitHub Pages. Le wiki est généré à partir des fichiers Markdown du dossier wiki/.
+title: Atrium
+url: https://atrium-cwrp.github.io
+baseurl: /wiki
+lang: fr
+exclude: [README.md]
+kramdown:
+  input: GFM
+  hard_wrap: false
+  smart_quotes: ["apos", "apos", "quot", "quot"]
+defaults:
+  - scope: { path: "wiki" }
+    values: { layout: wiki }

@@ -1,0 +1,4 @@
+{%- for p in include.pages -%}
+{{ p.url }}¦{{ p.titre | escape }}¶
+{%- if p.pages %}{% include wiki-plat.html pages=p.pages %}{% endif -%}
+{%- endfor -%}

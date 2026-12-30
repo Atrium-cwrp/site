@@ -1,0 +1,8 @@
+<ul>
+{%- for p in include.pages %}
+{%- assign adresse = p.url | relative_url %}
+{%- assign ici = page.url | relative_url %}
+<li><a href="{{ adresse }}"{% if adresse == ici %} aria-current="page"{% endif %}>{{ p.titre | escape }}</a>
+{%- if p.pages %}{% include wiki-menu.html pages=p.pages %}{% endif %}</li>
+{%- endfor %}
+</ul>
