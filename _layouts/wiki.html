@@ -7,6 +7,8 @@
 {%- assign resume = page.description | default: "Une page du wiki d’Atrium, serveur roleplay francophone inspiré de Star Wars : The Clone Wars." %}
 <meta name="description" content="{{ resume | escape }}">
 <meta property="og:description" content="{{ resume | escape }}">
+{%- assign vide = content | strip %}{% if vide == "" %}
+<meta name="robots" content="noindex">{% endif %}
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta name="theme-color" content="#0b1a33">
@@ -69,7 +71,7 @@
 {%- if brut == "" %}
 {%- capture enfants %}{% for groupe in site.data.wiki %}{% include wiki-enfants.html pages=groupe.pages %}{% endfor %}{% endcapture %}
 {%- assign liens = enfants | strip %}
-{%- if liens == "" %}<p class="note">Cette page est en cours d’écriture.</p>{% else %}{{ liens }}{% endif %}
+{%- if liens == "" %}{% include wiki-lorem.html %}{% else %}{% include wiki-lorem.html court=true %}{{ liens }}{% endif %}
 {%- endif %}
 </article>
 {%- if avant or apres %}
