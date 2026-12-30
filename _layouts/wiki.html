@@ -18,6 +18,8 @@
 <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="stylesheet" href="{{ '/wiki.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <script src="{{ '/wiki.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-index="{{ '/wiki/recherche.json' | relative_url }}" defer></script>
+<script src="{{ '/commun.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"{{ '/' | relative_url }}*"},"eagerness":"moderate"}]}</script>
 </head>
 <body class="wiki">
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -29,6 +31,23 @@
 <a href="{{ '/wiki/' | relative_url }}" aria-current="true">Wiki</a>
 </nav>
 <a class="bouton" href="https://sbox.game">Découvrir s&amp;box</a>
+</header>
+
+{%- capture plat %}{% for groupe in site.data.wiki %}{% include wiki-plat.html pages=groupe.pages chemin=groupe.titre %}{% endfor %}{% endcapture %}
+{%- assign liste = plat | strip_newlines | split: "¶" %}
+{%- assign avant = nil %}{% assign apres = nil %}{% assign trouve = false %}
+{%- for l in liste %}
+{%- assign m = l | split: "¦" %}
+{%- if trouve %}{% assign apres = m %}{% break %}{% endif %}
+{%- if m[0] == page.url %}{% assign trouve = true %}{% assign chemin = m[2] %}{% else %}{% assign avant = m %}{% endif %}
+{%- endfor %}
+<header class="bandeau">
+<img src="{{ '/images/relief.svg' | relative_url }}?v=5" width="4700" height="1350" alt="">
+<div>
+{%- if chemin and chemin != "" %}<p class="fil">{{ chemin }}</p>{% endif %}
+<h1 id="titre">{{ page.title | escape }}</h1>
+{%- if page.description and page.description_visible != false %}<p class="chapeau">{{ page.description | escape }}</p>{% endif %}
+</div>
 </header>
 
 <div class="cadre">
@@ -45,20 +64,9 @@
 </details>
 </aside>
 
-<main id="contenu">
-{%- capture plat %}{% for groupe in site.data.wiki %}{% include wiki-plat.html pages=groupe.pages chemin=groupe.titre %}{% endfor %}{% endcapture %}
-{%- assign liste = plat | strip_newlines | split: "¶" %}
-{%- assign avant = nil %}{% assign apres = nil %}{% assign trouve = false %}
-{%- for l in liste %}
-{%- assign m = l | split: "¦" %}
-{%- if trouve %}{% assign apres = m %}{% break %}{% endif %}
-{%- if m[0] == page.url %}{% assign trouve = true %}{% assign chemin = m[2] %}{% else %}{% assign avant = m %}{% endif %}
-{%- endfor %}
+<main id="contenu" aria-labelledby="titre">
 <article class="article">
 {%- if page.banniere %}<img class="banniere" src="{{ page.banniere | relative_url }}" width="1600" height="550" alt="">{% endif %}
-{%- if chemin and chemin != "" %}<p class="fil">{{ chemin }}</p>{% endif %}
-<h1>{{ page.title | escape }}</h1>
-{%- if page.description and page.description_visible != false %}<p class="chapeau">{{ page.description | escape }}</p>{% endif %}
 {{ content }}
 {%- assign brut = content | strip %}
 {%- if brut == "" %}

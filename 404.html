@@ -11,6 +11,8 @@ permalink: /404.html
 <meta name="theme-color" content="#0b1a33">
 <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
 <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<script src="{{ '/commun.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"{{ '/' | relative_url }}*"},"eagerness":"moderate"}]}</script>
 </head>
 <body class="accueil">
 <header class="barre">
@@ -25,9 +27,13 @@ permalink: /404.html
 
 <main class="ouverture">
 <picture>
-<source media="(max-width: 560px)" srcset="{{ '/images/relief-mobile.svg' | relative_url }}?v=4">
-<img src="{{ '/images/relief.svg' | relative_url }}?v=4" width="4700" height="1350" alt="">
+<source media="(max-width: 560px)" srcset="{{ '/images/relief-mobile.svg' | relative_url }}?v=5&amp;anime#anime">
+<img src="{{ '/images/relief.svg' | relative_url }}?v=5&amp;anime#anime" width="4700" height="1350" alt="">
 </picture>
+<script>
+// Le relief ne s'anime qu'à l'arrivée sur le site, pas en revenant du wiki.
+if (document.referrer.startsWith(location.origin + "/")) for (const e of document.querySelectorAll(".ouverture source, .ouverture img")) for (const a of ["src", "srcset"]) if (e.hasAttribute(a)) e.setAttribute(a, e.getAttribute(a).replace("&anime#anime", ""));
+</script>
 <div>
 <h1>Cette page n’existe pas</h1>
 <p>L’adresse est incorrecte, ou la page a été déplacée.</p>

@@ -5,6 +5,7 @@ Site et wiki du serveur roleplay Atrium, sur s&box.
 - `index.html` : les textes de la page d'accueil
 - `style.css` : les couleurs et la mise en page
 - `script.js` : la recherche dans les questions
+- `commun.js` : l'en-tête qui suit la page, sur tout le site
 - `wiki/` : les pages du wiki, une par fichier `.md`
 - `_data/wiki.yml` : le menu du wiki
 - `wiki.css`, `wiki.js`, `_layouts/`, `_includes/` : l'apparence et le fonctionnement du wiki

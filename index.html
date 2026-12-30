@@ -18,6 +18,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href='style.css?v={{ site.time | date: "%s" }}'>
 <script src='script.js?v={{ site.time | date: "%s" }}' defer></script>
+<script src="{{ '/commun.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"{{ '/' | relative_url }}*"},"eagerness":"moderate"}]}</script>
 </head>
 <body class="accueil">
 <header class="barre">
@@ -33,9 +35,13 @@
 <main>
 <section class="ouverture">
 <picture>
-<source media="(max-width: 560px)" srcset="images/relief-mobile.svg?v=4">
-<img src="images/relief.svg?v=4" width="4700" height="1350" alt="" fetchpriority="high">
+<source media="(max-width: 560px)" srcset="images/relief-mobile.svg?v=5&amp;anime#anime">
+<img src="images/relief.svg?v=5&amp;anime#anime" width="4700" height="1350" alt="" fetchpriority="high">
 </picture>
+<script>
+// Le relief ne s'anime qu'à l'arrivée sur le site, pas en revenant du wiki.
+if (document.referrer.startsWith(location.origin + "/")) for (const e of document.querySelectorAll(".ouverture source, .ouverture img")) for (const a of ["src", "srcset"]) if (e.hasAttribute(a)) e.setAttribute(a, e.getAttribute(a).replace("&anime#anime", ""));
+</script>
 <div>
 <h1>Écris ton histoire dans la guerre des clones</h1>
 <p>Atrium est un serveur roleplay francophone sur s&amp;box, inspiré de Star Wars&nbsp;: The Clone Wars.</p>

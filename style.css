@@ -33,8 +33,10 @@ a:hover { text-decoration-color: var(--blanc); }
 .bouton:hover { background: var(--coque); color: var(--blanc); }
 
 /* En-tête */
-.barre { position: sticky; z-index: 2; top: 0; display: flex; align-items: center; gap: 40px; padding: 12px max(40px, 50% - 624px); background: var(--soute); border-bottom: 1px solid var(--filet); font-size: 15px; font-weight: 550; }
-.accueil .barre { position: absolute; inset: 0 0 auto; background: none; border: 0; padding-block: 24px; }
+.barre { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; align-items: center; gap: 40px; padding: 24px max(40px, 50% - 624px); border-bottom: 1px solid transparent; font-size: 15px; font-weight: 550; transition: padding .2s, background-color .2s, border-color .2s; }
+.js .barre { position: fixed; }
+.js .barre.posee { padding-block: 12px; background: var(--soute); border-color: var(--filet); }
+.barre nav a[aria-current] { color: var(--blanc); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
 .barre a:not(.bouton) { text-decoration: none; }
 .marque { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 750; font-stretch: 125%; }
 .marque svg { width: 26px; fill: var(--blanc); }
@@ -101,7 +103,7 @@ footer a { white-space: nowrap; }
 }
 @media (max-width: 800px) {
   .colonne { padding-inline: 20px; }
-  .barre, .accueil .barre { padding-inline: 20px; gap: 16px; justify-content: space-between; }
+  .barre { padding-inline: 20px; gap: 16px; justify-content: space-between; }
   .barre .bouton { display: none; }
   nav { gap: 16px; }
   .marque { font-size: 17px; gap: 8px; }
@@ -123,3 +125,15 @@ footer a { white-space: nowrap; }
 @media (max-width: 350px) { .barre { gap: 8px; font-size: 13px; } nav { gap: 8px; } .marque { font-size: 15px; gap: 6px; } }
 @media (hover: none) { .touches { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Passage d'une page à l'autre : le relief glisse, l'en-tête reste en place, le reste fond. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .ouverture img, .bandeau img { view-transition-name: relief; }
+  .ouverture > div { view-transition-name: accueil; }
+  .bandeau > div { view-transition-name: titre; }
+  .barre { view-transition-name: barre; }
+  ::view-transition-group(*) { animation-duration: .45s; animation-timing-function: cubic-bezier(.3, .7, .2, 1); }
+  ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .25s; }
+}
+@media (prefers-reduced-motion: reduce) { .barre { transition: none; } }
