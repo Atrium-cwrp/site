@@ -1,6 +1,6 @@
-# Galactic War
+# Atrium
 
-Page de présentation du serveur roleplay Galactic War, sur s&box.
+Page de présentation du serveur roleplay Atrium, sur s&box.
 
 - `index.html` : les textes de la page
 - `style.css` : les couleurs et la mise en page
