@@ -53,3 +53,14 @@ document.querySelector(".fenetre").addEventListener("keydown", (e) => {
 });
 
 choisir(lignes[0]);
+
+// Feuille de route : signale les étapes en cours selon la date du jour.
+const jour = new Date();
+const mois = jour.getFullYear() + "-" + String(jour.getMonth() + 1).padStart(2, "0");
+for (const etape of document.querySelectorAll(".frise li")) {
+  if (mois < etape.dataset.debut || mois > etape.dataset.fin) continue;
+  const marque = document.createElement("span");
+  marque.className = "en-cours";
+  marque.textContent = "En cours";
+  etape.querySelector("div").prepend(marque);
+}
