@@ -1,7 +1,7 @@
 /* Wiki : reprend les couleurs et les polices de style.css. */
 .wiki { --cote: 264px; }
 /* Lignes plus discrètes derrière les textes longs. */
-body.wiki { background-image: linear-gradient(rgba(4, 5, 6, .45), rgba(4, 5, 6, .45)), url("images/topographie.svg"); }
+body.wiki { background-image: linear-gradient(rgba(4, 5, 6, .45), rgba(4, 5, 6, .45)), url("images/topographie.svg?v=2"); }
 .evitement { position: absolute; left: -999px; z-index: 3; background: var(--brume); color: var(--noir); padding: 12px 16px; border-radius: 8px; }
 .evitement:focus { left: 16px; top: 16px; }
 .barre nav a[aria-current] { color: var(--blanc); text-decoration: underline; text-decoration-color: var(--cendre); text-underline-offset: 8px; }

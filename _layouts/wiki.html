@@ -15,9 +15,9 @@
 <meta property="og:image" content="{{ '/images/partage.jpg' | absolute_url }}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
-<link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
-<link rel="stylesheet" href="{{ '/wiki.css' | relative_url }}">
-<script src="{{ '/wiki.js' | relative_url }}" data-index="{{ '/wiki/recherche.json' | relative_url }}" defer></script>
+<link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/wiki.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<script src="{{ '/wiki.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-index="{{ '/wiki/recherche.json' | relative_url }}" defer></script>
 </head>
 <body class="wiki">
 <a class="evitement" href="#contenu">Aller au contenu</a>
