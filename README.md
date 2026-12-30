@@ -13,10 +13,6 @@ Site et wiki du serveur roleplay Atrium, sur s&box.
 - `fonts/` : les polices Archivo et Inter (pour le « & »), sous licence SIL Open Font License
 - `images/` : le relief dont le sommet est le logo et les courbes de niveau du fond, créés pour ce site
 
-## Modifier le wiki
-
-Ouvre le fichier de la page dans `wiki/`, clique sur le crayon, écris sous le deuxième `---`, puis valide. Pour ajouter une page, crée un fichier `.md` avec un `title`, puis ajoute-la dans `_data/wiki.yml` avec une icône. Tant qu’une page est vide, le site la signale comme « à écrire ».
-
 ## Publication
 
 La page est publiée avec GitHub Pages depuis la branche `main`, dossier racine. Chaque modification poussée sur `main` met le site à jour.
